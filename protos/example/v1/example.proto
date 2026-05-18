@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package example.v1;
+
+import "gnostic/openapi/v3/annotations.proto";
+
+option (gnostic.openapi.v3.document) = {
+  info: {
+    title: "Greeter Service"
+    version: "v1"
+    description: "An example gRPC service that demonstrates the use of OpenAPI annotations in protobuf files."
+  }
+  components: {
+    security_schemes: {
+      additional_properties: [
+        {
+          name: "OAuth2"
+          value: {
+            security_scheme: {
+              type: "oauth2"
+              flows: {
+                authorization_code: {
+                  authorization_url: "https://example.com/oauth/authorize"
+                  token_url: "https://example.com/oauth/token"
+                  refresh_url: "https://example.com/oauth/refresh"
+                  scopes: {
+                    additional_properties: [
+                      {
+                        name: "user:read"
+                        value: "Read user information"
+                      },
+                      {
+                        name: "admin:read-all"
+                        value: "Read all admin information"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+};
+
+// The greeting service definition.
+service GreeterService {
+  // Sends a greeting
+  rpc SayHello(SayHelloRequest) returns (SayHelloResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (gnostic.openapi.v3.operation) = {
+      security: [
+        {
+          additional_properties: [
+            {
+              name: "OAuth2"
+              value: {
+                value: [
+                  "user:read",
+                  "admin:read-all"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    };
+  }
+}
+
+// The request message containing the user's name.
+message SayHelloRequest {
+  string name = 1;
+}
+
+// The response message containing the greetings
+message SayHelloResponse {
+  string message = 1;
+}

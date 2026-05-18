@@ -1,0 +1,11 @@
+version: v2
+plugins:
+  - local: ./node_modules/.bin/protoc-gen-es
+    out: src/gen
+    include_imports: true
+    opt:
+      - target=ts
+      - import_extension=js
+  - local: ./node_modules/.bin/protoc-gen-gnostic-security-policy-ts
+    out: src/gen/
+    opt: target=ts

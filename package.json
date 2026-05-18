@@ -1,0 +1,32 @@
+{
+    "name": "security-policy-middleware",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "buf:dep": "buf dep update",
+        "buf:lint": "buf lint",
+        "buf:build": "buf build",
+        "proto:generate": "npm run buf:dep && rm -rf src/gen src/gen-security-policy && mkdir -p src/gen src/gen-security-policy && buf generate && buf build -o protos/descriptors.binpb",
+        "jwt:generate": "node scripts/generate-jwt.mjs",
+        "build": "npm run proto:generate && tsc -p tsconfig.json",
+        "start": "node dist/src/server.js",
+        "dev": "tsx src/server.ts"
+    },
+    "dependencies": {
+        "@connectrpc/connect": "^2.1.1",
+        "@connectrpc/connect-node": "^2.1.1",
+        "@lambdalisue/connectrpc-grpcreflect": "^0.5.0",
+        "jose": "^5.10.0",
+        "upgrade": "^1.1.0"
+    },
+    "devDependencies": {
+        "@bufbuild/buf": "^1.69.0",
+        "@bufbuild/protoc-gen-es": "^2.12.0",
+        "@bufbuild/protoplugin": "^2.12.0",
+        "@types/node": "^22.19.19",
+        "protoc-gen-gnostic-security-policy-ts": "github:LucasRxTx/protoc-gen-gnostic-security-policy-ts#ce52d3ab9baaf54dfcea2259c030143b728d9017",
+        "tsx": "^4.19.4",
+        "typescript": "^5.8.3"
+    }
+}
